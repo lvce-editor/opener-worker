@@ -2,7 +2,7 @@ import { expect, jest, test } from '@jest/globals'
 import { PlatformType } from '@lvce-editor/constants'
 import { SharedProcess } from '@lvce-editor/rpc-registry'
 
-const { promise: connection, resolve: connect } = Promise.withResolvers<any>()
+const { promise: connection, resolve: connect } = Promise.withResolvers<unknown>()
 const create = jest.fn(async () => connection)
 jest.unstable_mockModule('@lvce-editor/rpc', () => ({
   PlainMessagePortRpcParent: { create: jest.fn() },
